@@ -1,0 +1,254 @@
+<div class="relative min-h-screen overflow-hidden bg-gray-950 text-gray-100">
+  <div class="pointer-events-none absolute inset-0 -z-10">
+    <div class="absolute inset-y-0 right-0 w-1/2 bg-[radial-gradient(circle_at_top,_rgba(56,189,248,0.25),_transparent_60%)]"></div>
+    <div class="absolute -left-32 top-48 h-72 w-72 rounded-full bg-[radial-gradient(circle,_rgba(34,211,238,0.2),_transparent_70%)] blur-2xl"></div>
+  </div>
+
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-gray-950/80 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-5 lg:px-10">
+      <a href="#home" class="text-lg font-semibold tracking-tight text-white">dev.mate</a>
+      <nav class="hidden items-center gap-8 text-sm font-medium text-gray-300 md:flex">
+        <a href="#about" class="transition hover:text-white">About</a>
+        <a href="#skills" class="transition hover:text-white">Skills</a>
+        <a href="#projects" class="transition hover:text-white">Projects</a>
+        <a href="#contact" class="transition hover:text-white">Contact</a>
+      </nav>
+      <a
+        href="#contact"
+        class="hidden rounded-full border border-accent/60 px-4 py-2 text-sm font-semibold text-accent transition hover:border-accent hover:bg-accent/10 md:inline-flex"
+      >
+        Let's Connect
+      </a>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-6 pb-24 pt-20 lg:px-10">
+    <section id="home" class="section-padding flex flex-col gap-12 lg:flex-row lg:items-center">
+      <div class="max-w-2xl" [@fadeInUp]="'visible'">
+        <p class="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs uppercase tracking-[0.3em] text-gray-400">
+          Frontend Developer
+        </p>
+        <h1 class="text-4xl font-semibold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+          Minimal, human-centered interfaces for ambitious engineering teams.
+        </h1>
+        <p class="mt-6 max-w-xl text-base leading-relaxed text-gray-300">
+          I'm Mate, a frontend engineer crafting reliable Angular experiences with a focus on accessibility,
+          performance, and design systems that scale.
+        </p>
+        <div class="mt-10 flex flex-wrap gap-4">
+          <a
+            *ngFor="let link of heroLinks"
+            [href]="link.fragment ? '#' + link.fragment : link.href"
+            [attr.target]="link.external ? '_blank' : null"
+            [attr.rel]="link.external ? 'noopener noreferrer' : null"
+            class="group inline-flex items-center gap-2 rounded-full border border-white/10 px-5 py-2.5 text-sm font-semibold text-white transition hover:border-accent hover:bg-accent/10 hover:text-accent"
+          >
+            {{ link.label }}
+            <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+          </a>
+        </div>
+      </div>
+      <div class="flex-1 lg:justify-end" [@fadeIn]="'visible'">
+        <div class="glass-panel relative overflow-hidden rounded-3xl p-8 shadow-glow">
+          <div class="mb-6 text-sm uppercase tracking-[0.3em] text-accent">Highlights</div>
+          <ul class="space-y-4 text-sm text-gray-300">
+            <li *ngFor="let highlight of highlights" class="flex items-start gap-3">
+              <span class="mt-1 inline-flex h-2 w-2 flex-shrink-0 rounded-full bg-accent"></span>
+              <span>{{ highlight }}</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="about"
+      class="section-padding grid gap-12 md:grid-cols-[1.1fr_1fr]"
+      appRevealOnScroll
+      #aboutReveal="reveal"
+      [@fadeInUp]="aboutReveal.isVisible ? 'visible' : 'hidden'"
+    >
+      <div>
+        <h2 class="section-heading">About</h2>
+        <p class="section-subtitle">
+          I architect and ship robust frontend solutions for enterprise-grade products. My experience bridges design
+          systems, API integration, and cross-functional collaboration to deliver meaningful digital experiences.
+        </p>
+      </div>
+      <div class="glass-panel rounded-3xl p-8">
+        <h3 class="text-lg font-semibold text-white">Mission</h3>
+        <p class="mt-4 text-sm leading-relaxed text-gray-300">
+          Build calm, purposeful interfaces that help teams move faster. My focus is crafting predictable frontends,
+          aligning with product strategy, and reducing friction for engineering partners.
+        </p>
+        <div class="mt-6 grid gap-4 text-sm text-gray-300">
+          <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+            <p class="font-medium text-white">Strengths</p>
+            <p class="mt-2 text-sm text-gray-400">
+              System thinking, accessible design, and communicating complex ideas in simple language.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+            <p class="font-medium text-white">Goals</p>
+            <p class="mt-2 text-sm text-gray-400">
+              Lead frontend strategy for product teams where quality UX and pragmatic engineering meet.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section-padding" appRevealOnScroll #skillsReveal="reveal">
+      <div class="mb-12" [@fadeInUp]="skillsReveal.isVisible ? 'visible' : 'hidden'">
+        <h2 class="section-heading">Skills</h2>
+        <p class="section-subtitle">
+          A balanced skillset across the frontend stack with a strong appreciation for maintainable architecture and DX.
+        </p>
+      </div>
+      <div class="grid gap-6 md:grid-cols-2">
+        <article
+          *ngFor="let skill of skills; index as i"
+          class="glass-panel rounded-3xl p-6"
+          [@fadeInUp]="skillsReveal.isVisible ? 'visible' : 'hidden'"
+        >
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-semibold text-white">{{ skill.name }}</h3>
+            <span class="text-sm text-accent">{{ skill.level }}%</span>
+          </div>
+          <p class="mt-3 text-sm text-gray-400">{{ skill.description }}</p>
+          <div class="mt-5 h-2 rounded-full bg-white/10">
+            <div class="h-full rounded-full bg-gradient-to-r from-accent via-accent-soft to-accent" [style.width.%]="skill.level"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" class="section-padding" appRevealOnScroll #projectsReveal="reveal">
+      <div class="mb-12" [@fadeInUp]="projectsReveal.isVisible ? 'visible' : 'hidden'">
+        <h2 class="section-heading">Projects</h2>
+        <p class="section-subtitle">
+          Selected builds that highlight my approach to modular architecture, data visualization, and deployment-ready UX.
+        </p>
+      </div>
+      <div class="grid gap-8 lg:grid-cols-3">
+        <article
+          *ngFor="let project of projects"
+          class="group flex flex-col justify-between rounded-3xl border border-white/10 bg-white/[0.03] p-6 transition hover:border-accent hover:bg-white/[0.07]"
+          [@fadeInUp]="projectsReveal.isVisible ? 'visible' : 'hidden'"
+        >
+          <div>
+            <div class="mb-6 h-40 rounded-2xl bg-gradient-to-br" [ngClass]="project.accent"></div>
+            <h3 class="text-xl font-semibold text-white">{{ project.title }}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-gray-400">{{ project.description }}</p>
+            <ul class="mt-4 flex flex-wrap gap-2 text-xs font-medium text-gray-300">
+              <li *ngFor="let tech of project.tech" class="rounded-full border border-white/10 px-3 py-1">
+                {{ tech }}
+              </li>
+            </ul>
+          </div>
+          <div class="mt-8 flex gap-4 text-sm font-semibold">
+            <a
+              [href]="project.demo"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 text-accent transition hover:gap-3"
+            >
+              Demo
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              [href]="project.github"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 text-gray-300 transition hover:text-white"
+            >
+              GitHub
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="section-padding" appRevealOnScroll #contactReveal="reveal">
+      <div class="grid gap-12 lg:grid-cols-[1fr_1.1fr]">
+        <div [@fadeInUp]="contactReveal.isVisible ? 'visible' : 'hidden'">
+          <h2 class="section-heading">Contact</h2>
+          <p class="section-subtitle">
+            I'm currently open to senior frontend and design system roles. Let's talk about how we can build something
+            remarkable together.
+          </p>
+          <div class="mt-10 flex flex-wrap gap-4 text-sm">
+            <a
+              *ngFor="let social of socials"
+              [href]="social.href"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-gray-300 transition hover:border-accent hover:text-accent"
+            >
+              <span class="inline-flex h-2.5 w-2.5 rounded-full bg-accent"></span>
+              {{ social.label }}
+            </a>
+          </div>
+        </div>
+        <form
+          [formGroup]="contactForm"
+          (ngSubmit)="onSubmit()"
+          class="glass-panel rounded-3xl p-8 shadow-glow"
+          [@fadeIn]="contactReveal.isVisible ? 'visible' : 'hidden'"
+          novalidate
+        >
+          <div class="grid gap-6">
+            <label class="block text-sm">
+              <span class="text-gray-300">Name</span>
+              <input
+                type="text"
+                formControlName="name"
+                placeholder="Your name"
+                class="mt-2 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/40"
+              />
+              <span *ngIf="contactForm.get('name')?.invalid && contactForm.get('name')?.touched" class="mt-2 block text-xs text-red-400">
+                Please enter at least 2 characters.
+              </span>
+            </label>
+            <label class="block text-sm">
+              <span class="text-gray-300">Email</span>
+              <input
+                type="email"
+                formControlName="email"
+                placeholder="you@email.com"
+                class="mt-2 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/40"
+              />
+              <span *ngIf="contactForm.get('email')?.invalid && contactForm.get('email')?.touched" class="mt-2 block text-xs text-red-400">
+                Please provide a valid email.
+              </span>
+            </label>
+            <label class="block text-sm">
+              <span class="text-gray-300">Project Details</span>
+              <textarea
+                rows="5"
+                formControlName="message"
+                placeholder="Tell me about the challenge you're solving"
+                class="mt-2 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/40"
+              ></textarea>
+              <span *ngIf="contactForm.get('message')?.invalid && contactForm.get('message')?.touched" class="mt-2 block text-xs text-red-400">
+                Please share a bit more context (10 characters or more).
+              </span>
+            </label>
+          </div>
+          <button
+            type="submit"
+            class="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-accent via-accent-soft to-accent px-6 py-3 text-sm font-semibold text-gray-900 shadow-glow transition hover:scale-[1.02]"
+          >
+            Send Message
+            <span aria-hidden="true">→</span>
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 bg-black/60 py-8 text-center text-xs text-gray-500">
+    © {{ currentYear }} Mate Dev — Crafted with Angular & Tailwind.
+  </footer>
+</div>
